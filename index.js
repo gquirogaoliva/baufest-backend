@@ -96,7 +96,7 @@ function empleadoDesdeFila(fila) {
     id: fila.id,
     nombre: fila.nombre,
     apellido: fila.apellido,
-    email: fila.email,
+    email: fila.mail,
     puesto: fila.puesto,
     area: fila.area,
     fechaIngreso: fila.fecha_ingreso,
@@ -127,7 +127,7 @@ async function inicializarBaseDeDatos() {
 
   for (const empleado of EMPLEADOS_SEED) {
     await pool.query(
-      `INSERT INTO empleados (id, nombre, apellido, email, puesto, area, fecha_ingreso, token, estado_onboarding, pasos_onboarding, kit_estado)
+      `INSERT INTO empleados (id, nombre, apellido, mail, puesto, area, fecha_ingreso, token, estado_onboarding, pasos_onboarding, kit_estado)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
        ON CONFLICT (token) DO NOTHING`,
       [
@@ -212,7 +212,7 @@ app.post('/empleados', async (req, res) => {
 
   try {
     const resultado = await pool.query(
-      `INSERT INTO empleados (nombre, apellido, email, puesto, area, fecha_ingreso, token, estado_onboarding, pasos_onboarding, kit_estado)
+      `INSERT INTO empleados (nombre, apellido, mail, puesto, area, fecha_ingreso, token, estado_onboarding, pasos_onboarding, kit_estado)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
        RETURNING *`,
       [nombre, apellido, email, puesto, area, fechaIngreso, token, 'pendiente', JSON.stringify(pasosOnboarding), 'pendiente']
