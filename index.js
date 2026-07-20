@@ -127,7 +127,7 @@ async function inicializarBaseDeDatos() {
 
   for (const empleado of EMPLEADOS_SEED) {
     await pool.query(
-      `INSERT INTO empleados (id, nombre, apellido, mail, rol, area, fecha_ingreso, token_unico, estado_onboarding, pasos_onboarding, kit)
+      `INSERT INTO empleados (id, nombre, apellido, mail, telefono, rol, area, fecha_ingreso, token_unico, estado_onboarding, pasos_onboarding, kit)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
        ON CONFLICT (token) DO NOTHING`,
       [
@@ -201,7 +201,7 @@ app.get('/empleados/:id', async (req, res) => {
 });
 
 app.post('/empleados', async (req, res) => {
-  const { nombre, apellido, email, puesto, area, fechaIngreso } = req.body;
+  const { nombre, apellido, email, puesto, area, fechaIngreso, telefono } = req.body;
 
   if (!nombre || !apellido || !email) {
     return res.status(400).json({ message: 'nombre, apellido y email son obligatorios' });
@@ -212,10 +212,10 @@ app.post('/empleados', async (req, res) => {
 
   try {
     const resultado = await pool.query(
-      `INSERT INTO empleados (nombre, apellido, mail, rol, area, fecha_ingreso, token_unico, estado_onboarding, pasos_onboarding, kit)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+      `INSERT INTO empleados (nombre, apellido, mail, telefono, rol, area, fecha_ingreso, token_unico, estado_onboarding, pasos_onboarding, kit)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
        RETURNING *`,
-      [nombre, apellido, email, puesto, area, fechaIngreso, token, 'pendiente', JSON.stringify(pasosOnboarding), 'pendiente']
+      [nombre, apellido, email, telefono, puesto, area, fechaIngreso, token, 'pendiente', JSON.stringify(pasosOnboarding), 'pendiente']
     );
 
     const nuevoEmpleado = empleadoDesdeFila(resultado.rows[0]);
