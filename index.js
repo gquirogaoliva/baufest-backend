@@ -127,9 +127,9 @@ async function inicializarBaseDeDatos() {
 
   for (const empleado of EMPLEADOS_SEED) {
     await pool.query(
-      `INSERT INTO empleados (id, nombre, apellido, mail, telefono, rol, area, fecha_ingreso, token_unico, estado_onboarding, pasos_onboarding, kit)
+      `INSERT INTO empleados (id, nombre, apellido, mail, rol, area, fecha_ingreso, token_unico, estado_onboarding, pasos_onboarding, kit)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
-       ON CONFLICT (token) DO NOTHING`,
+       ON CONFLICT (token_unico) DO NOTHING`,
       [
         empleado.id,
         empleado.nombre,
@@ -236,7 +236,7 @@ app.get('/onboarding/:token', async (req, res) => {
   const { token } = req.params;
 
   try {
-    const resultado = await pool.query('SELECT * FROM empleados WHERE token = $1', [token]);
+    const resultado = await pool.query('SELECT * FROM empleados WHERE token_unico = $1', [token]);
     if (resultado.rows.length === 0) {
       return res.status(404).json({ message: 'Onboarding no encontrado' });
     }
@@ -260,7 +260,7 @@ app.put('/onboarding/:token/paso', async (req, res) => {
   }
 
   try {
-    const resultado = await pool.query('SELECT * FROM empleados WHERE token = $1', [token]);
+    const resultado = await pool.query('SELECT * FROM empleados WHERE token_unico = $1', [token]);
     if (resultado.rows.length === 0) {
       return res.status(404).json({ message: 'Onboarding no encontrado' });
     }
@@ -272,7 +272,7 @@ app.put('/onboarding/:token/paso', async (req, res) => {
     const estadoOnboarding = calcularEstadoOnboarding(pasosActualizados);
 
     const actualizado = await pool.query(
-      `UPDATE empleados SET pasos_onboarding = $1, estado_onboarding = $2 WHERE token = $3 RETURNING *`,
+      `UPDATE empleados SET pasos_onboarding = $1, estado_onboarding = $2 WHERE token_unico = $3 RETURNING *`,
       [JSON.stringify(pasosActualizados), estadoOnboarding, token]
     );
 
@@ -293,7 +293,7 @@ app.put('/empleados/:id/kit', async (req, res) => {
 
   try {
     const resultado = await pool.query(
-      `UPDATE empleados SET kit_estado = $1 WHERE id = $2 RETURNING *`,
+      `UPDATE empleados SET kit = $1 WHERE id = $2 RETURNING *`,
       [estado, id]
     );
 
