@@ -97,6 +97,7 @@ function empleadoDesdeFila(fila) {
     nombre: fila.nombre,
     apellido: fila.apellido,
     email: fila.mail,
+    telefono: fila.telefono,
     puesto: fila.rol,
     area: fila.area,
     fechaIngreso: fila.fecha_ingreso,
