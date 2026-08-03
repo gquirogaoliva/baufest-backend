@@ -175,7 +175,7 @@ app.post('/auth/login', (req, res) => {
 
 app.get('/empleados', async (req, res) => {
   try {
-    const resultado = await pool.query('SELECT * FROM empleados ORDER BY id');
+    const resultado = await pool.query('SELECT * FROM empleados ORDER BY id DESC');
     return res.json(resultado.rows.map(empleadoDesdeFila));
   } catch (error) {
     console.error('Error consultando empleados, usando datos de respaldo:', error.message);
