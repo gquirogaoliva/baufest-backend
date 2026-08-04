@@ -131,6 +131,12 @@ async function inicializarBaseDeDatos() {
     )
   `);
 
+  const { rows: conteoRows } = await pool.query('SELECT COUNT(*) FROM empleados');
+  const yaHayEmpleados = Number(conteoRows[0].count) > 0;
+
+  if (yaHayEmpleados) {
+    console.log('La tabla empleados ya tiene datos, se omite el seed inicial.');
+  } else {
   for (const empleado of EMPLEADOS_SEED) {
     await pool.query(
       `INSERT INTO empleados (id, nombre, apellido, mail, rol, area, fecha_ingreso, token_unico, estado_onboarding, pasos_onboarding, kit)
@@ -150,6 +156,7 @@ async function inicializarBaseDeDatos() {
         empleado.kitEstado,
       ]
     );
+  }
   }
 
   await pool.query(`SELECT setval('empleados_id_seq', (SELECT MAX(id) FROM empleados))`);
