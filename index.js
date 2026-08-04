@@ -19,7 +19,9 @@ const ADMIN_EMAIL = 'melina.casagrande@baufest.com';
 const ADMIN_PASSWORD = 'demo1234';
 
 const PASOS_ONBOARDING_DEFAULT = [
-  'documentacion',
+  'datos_personales',
+  'datos_facturacion',
+  'datos_obra_social',
   'configuracion_equipo',
   'presentacion_equipo',
   'capacitacion_inicial',
@@ -58,7 +60,9 @@ const EMPLEADOS_SEED = [
     fechaIngreso: '2026-07-20',
     token: 'valentina-gomez',
     pasosOnboarding: [
-      { paso: 'documentacion', completado: true },
+      { paso: 'datos_personales', completado: true },
+      { paso: 'datos_facturacion', completado: true },
+      { paso: 'datos_obra_social', completado: true },
       { paso: 'configuracion_equipo', completado: true },
       { paso: 'presentacion_equipo', completado: false },
       { paso: 'capacitacion_inicial', completado: false },
