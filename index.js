@@ -110,6 +110,8 @@ function empleadoDesdeFila(fila) {
     estadoOnboarding: fila.estado_onboarding,
     pasosOnboarding: fila.pasos_onboarding,
     kitEstado: fila.kit,
+    kitNombre: fila.kit_nombre,
+    kitItems: fila.kit_items,
   };
 }
 
@@ -214,7 +216,7 @@ app.get('/empleados/:id', async (req, res) => {
 });
 
 app.post('/empleados', async (req, res) => {
-  const { nombre, apellido, email, puesto, area, fechaIngreso, telefono, pecNombre } = req.body;
+  const { nombre, apellido, email, puesto, area, fechaIngreso, telefono, pecNombre, kitNombre, kitItems } = req.body;
 
   if (!nombre || !apellido || !email) {
     return res.status(400).json({ message: 'nombre, apellido y email son obligatorios' });
@@ -225,10 +227,10 @@ app.post('/empleados', async (req, res) => {
 
   try {
     const resultado = await pool.query(
-      `INSERT INTO empleados (nombre, apellido, mail, telefono, rol, area, pec_id, fecha_ingreso, token_unico, estado_onboarding, pasos_onboarding, kit)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+      `INSERT INTO empleados (nombre, apellido, mail, telefono, rol, area, pec_id, fecha_ingreso, token_unico, estado_onboarding, pasos_onboarding, kit, kit_nombre, kit_items)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
        RETURNING *`,
-      [nombre, apellido, email, telefono, puesto, area, pecNombre, fechaIngreso, token, 'pendiente', JSON.stringify(pasosOnboarding), 'pendiente']
+      [nombre, apellido, email, telefono, puesto, area, pecNombre, fechaIngreso, token, 'pendiente', JSON.stringify(pasosOnboarding), 'pendiente', kitNombre, JSON.stringify(kitItems || [])]
     );
 
     const nuevoEmpleado = empleadoDesdeFila(resultado.rows[0]);
